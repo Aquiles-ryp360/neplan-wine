@@ -14,7 +14,8 @@ y una distribución basada en Arch, con KDE y Wayland.
 | La ventana de NEPLAN abre | Comprobado |
 | WebView2 arranca y descarga la página de acceso (HTTP 200) | Comprobado |
 | Los campos de usuario y contraseña se ven | Comprobado |
-| Registro e inicio de sesión | **Pendiente** |
+| Registro e inicio de sesión | Comprobado |
+| La ventana principal se dibuja bien | Comprobado |
 | Editor de redes, flujo de carga y demás cálculos | **Pendiente** |
 | `instalar.sh` completo, de principio a fin | **Pendiente** (los pasos se hicieron a mano) |
 
@@ -64,6 +65,10 @@ Se instala WebView2, con el prefijo en modo Windows 10.
 `msedgewebview2.exe` como Windows 8.1. En las pruebas, la variable
 `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` no tuvo efecto; la directiva del registro sí.
 Con `--use-angle=gl` y `--use-angle=d3d11` también hubo errores gráficos.
+
+**5. Tras iniciar sesión, la ventana sale parte en negro y parte en blanco.** La interfaz
+(WPF) dibuja con la tarjeta gráfica. `ajustar_webview2.sh` lo desactiva con
+`DisableHWAcceleration`; hay que volver a abrir NEPLAN para que se aplique.
 
 ## Límites
 

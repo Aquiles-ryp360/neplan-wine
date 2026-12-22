@@ -52,7 +52,7 @@ echo "== 4/5 NEPLAN"
 python3 "$AQUI/bajar_neplan.py" "$WINEPREFIX/drive_c/NEPLAN" | tee "$TMP/neplan.txt"
 EXE="$(tail -n 1 "$TMP/neplan.txt")"
 
-echo "== 5/5 Ajuste de WebView2"
+echo "== 5/5 Ajustes gráficos"
 "$AQUI/ajustar_webview2.sh" "$EXE"
 
 echo "Listo. Abre NEPLAN con: $AQUI/neplan.sh"

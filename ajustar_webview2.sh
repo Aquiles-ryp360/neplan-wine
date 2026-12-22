@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# El "parche": hace que WebView2 dibuje por software dentro del prefijo de NEPLAN.
+# El "parche": hace que WebView2 y la interfaz de NEPLAN (WPF) dibujen por software.
 # Cierra lo que esté abierto en ese prefijo.
 set -euo pipefail
 export WINEPREFIX="${NEPLAN_PREFIX:-$HOME/.wine-neplan}" WINEDEBUG=-all
@@ -15,4 +15,5 @@ for raiz in HKCU HKLM; do
   wine reg add "$raiz\\Software\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments" \
     /v "$EXE" /t REG_SZ /d "$FLAGS" /f
 done
+wine reg add 'HKCU\Software\Microsoft\Avalon.Graphics' /v DisableHWAcceleration /t REG_DWORD /d 1 /f
 wineserver -w
