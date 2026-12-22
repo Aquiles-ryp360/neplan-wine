@@ -13,7 +13,7 @@ y una distribución basada en Arch, con KDE y Wayland.
 |---|---|
 | La ventana de NEPLAN abre | Comprobado |
 | WebView2 arranca y descarga la página de acceso (HTTP 200) | Comprobado |
-| Los campos de usuario y contraseña se ven | **Pendiente** |
+| Los campos de usuario y contraseña se ven | Comprobado |
 | Registro e inicio de sesión | **Pendiente** |
 | Editor de redes, flujo de carga y demás cálculos | **Pendiente** |
 | `instalar.sh` completo, de principio a fin | **Pendiente** (los pasos se hicieron a mano) |
@@ -31,7 +31,7 @@ No usa sudo.
 Se instala en `~/.wine-neplan`. Si esa carpeta ya existe, el instalador se detiene.
 Para usar otra: `NEPLAN_PREFIX=/ruta ./instalar.sh` (y lo mismo con `neplan.sh`).
 
-La cuenta se crea en la
+La ventana de NEPLAN no muestra un botón para crear cuenta. Se crea en la
 [página oficial de registro](https://demo.neplan.ch/NEPLAN360_Student/account/Register).
 
 ## Qué falla y cómo se soluciona
@@ -73,3 +73,8 @@ Con `--use-angle=gl` y `--use-angle=d3d11` también hubo errores gráficos.
 - NEPLAN no se actualiza solo. Para actualizarlo, ciérralo y ejecuta
   `python3 bajar_neplan.py ~/.wine-neplan/drive_c/NEPLAN`.
 - El dibujo por software puede ir lento.
+
+## Licencia
+
+[GPL-3.0](LICENSE), solo para estos scripts. NEPLAN, .NET y WebView2 tienen sus propias
+licencias.
